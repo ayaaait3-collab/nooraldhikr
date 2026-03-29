@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Al Dhikr — Tasbih artisanaux</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --rose: #f2c4ce;
+    --rose-light: #fdf0f3;
+    --rose-mid: #e8a0b0;
+    --lavande: #d8cef0;
+    --lavande-light: #f3f0fc;
+    --bleu: #b8d8ec;
+    --mint: #c2e8d8;
+    --creme: #faf7f2;
+    --text: #3a2a2e;
+    --text-muted: #8a7070;
+    --gold: #c9a96e;
+  }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--creme);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 500; letter-spacing: 0.05em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #fde8ef 0%, #faf7f2 60%, #f0ebf8 100%);
+    z-index: 0;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.45;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 320px; height: 320px; background: #f2c4ce; top: 10%; left: 5%; animation-delay: 0s; }
+  .orb2 { width: 250px; height: 250px; background: #d8cef0; top: 20%; right: 8%; animation-delay: 2s; }
+  .orb3 { width: 200px; height: 200px; background: #b8d8ec; bottom: 15%; left: 15%; animation-delay: 4s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-arabic {
+    font-size: 1rem; letter-spacing: 0.2em; color: var(--gold);
+    margin-bottom: 1.2rem; font-weight: 300;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--text); margin-bottom: 0.3rem;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--text-muted); margin-bottom: 2.5rem; letter-spacing: 0.05em;
+  }
+  .hero-beads {
+    display: flex; gap: 8px; justify-content: center; margin-bottom: 3rem;
+    align-items: center;
+  }
+  .bead { border-radius: 50%; animation: float 4s ease-in-out infinite; }
+  .bead:nth-child(1) { width: 14px; height: 14px; background: var(--rose); animation-delay: 0s; }
+  .bead:nth-child(2) { width: 18px; height: 18px; background: var(--lavande); animation-delay: 0.3s; }
+  .bead:nth-child(3) { width: 22px; height: 22px; background: var(--rose-mid); animation-delay: 0.6s; }
+  .bead:nth-child(4) { width: 26px; height: 26px; background: var(--bleu); animation-delay: 0.9s; }
+  .bead:nth-child(5) { width: 30px; height: 30px; background: #e8d5f0; animation-delay: 1.2s; }
+  .bead:nth-child(6) { width: 26px; height: 26px; background: var(--mint); animation-delay: 1.5s; }
+  .bead:nth-child(7) { width: 22px; height: 22px; background: var(--rose); animation-delay: 1.8s; }
+  .bead:nth-child(8) { width: 18px; height: 18px; background: var(--lavande); animation-delay: 2.1s; }
+  .bead:nth-child(9) { width: 14px; height: 14px; background: var(--bleu); animation-delay: 2.4s; }
+  .hero-cta {
+    display: inline-block;
+    padding: 0.9rem 2.8rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: all 0.4s;
+    background: transparent;
+    cursor: pointer;
+  }
+  .hero-cta:hover { background: var(--gold); color: white; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); display: block; margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300; color: var(--text);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider { width: 60px; height: 1px; background: var(--gold); margin: 1.2rem auto 0; opacity: 0.5; }
+  #catalogue { padding: 7rem 2rem; background: white; }
+  .catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem; max-width: 1100px; margin: 0 auto;
+  }
+  .card {
+    background: var(--creme);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(180,130,140,0.15); }
+  .card-img {
+    height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .card-img-rose { background: linear-gradient(135deg, #fde8ef, #f2c4ce, #e8b0c0); }
+  .card-img-lav { background: linear-gradient(135deg, #f0ebfb, #d8cef0, #c5b8e8); }
+  .card-img-blue { background: linear-gradient(135deg, #e8f4fb, #b8d8ec, #9ac4e0); }
+  .card-img-mint { background: linear-gradient(135deg, #e8f8f2, #c2e8d8, #a0d8c0); }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    position: absolute; inset: 0;
+  }
+  .card-beads { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .card-bead-row { display: flex; gap: 5px; align-items: center; }
+  .cb { border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .cb-sm { width: 12px; height: 12px; }
+  .cb-md { width: 16px; height: 16px; }
+  .cb-lg { width: 20px; height: 20px; }
+  .cb-xl { width: 24px; height: 24px; }
+  .cb-white { background: rgba(255,255,255,0.9); }
+  .cb-rose { background: #e8909f; }
+  .cb-lav { background: #a090d0; }
+  .cb-blue { background: #6aA8d0; }
+  .cb-mint { background: #70c0a0; }
+  .cb-crystal { background: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.8); }
+  .flower { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+  .flower svg { width: 28px; height: 28px; }
+  .card-info { padding: 1.5rem; }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400; margin-bottom: 0.3rem;
+  }
+  .card-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); }
+  .card-btn {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); cursor: pointer; border: none;
+    background: none; padding: 0.4rem 0; border-bottom: 1px solid var(--rose-mid);
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .card-btn:hover { color: var(--gold); border-color: var(--gold); }
+  #about { padding: 7rem 2rem; background: var(--creme); }
+  .about-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-style: italic; font-weight: 300;
+    color: var(--text); line-height: 1.6; margin-bottom: 2rem;
+  }
+  .about-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 2.5rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+  .tag {
+    padding: 0.4rem 1.2rem;
+    border: 1px solid var(--rose-mid);
+    border-radius: 50px;
+    font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.08em;
+  }
+  #contact {
+    padding: 7rem 2rem;
+    background: linear-gradient(160deg, #fde8ef 0%, #f3f0fc 50%, #e8f4fb 100%);
+    text-align: center;
+  }
+  .contact-inner { max-width: 500px; margin: 0 auto; }
+  .contact-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 2.5rem; }
+  .tiktok-btn {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    padding: 1rem 2.5rem;
+    background: var(--text);
+    color: white; text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border-radius: 2px; transition: all 0.3s;
+  }
+  .tiktok-btn:hover { background: var(--gold); transform: translateY(-2px); }
+  .tiktok-icon { width: 18px; height: 18px; fill: white; }
+  .contact-note { margin-top: 1.5rem; font-size: 0.78rem; color: var(--text-muted); font-style: italic; }
+  footer {
+    padding: 2.5rem; text-align: center;
+    border-top: 1px solid rgba(201,169,110,0.2);
+    background: var(--creme);
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gold); margin-bottom: 0.5rem; }
+  .footer-text { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+  .revealed { opacity: 1; transform: translateY(0); }
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Noor <span>Al Dhikr</span></div>
+  <div class="nav-links">
+    <a href="#catalogue">Collection</a>
+    <a href="#about">L'atelier</a>
+    <a href="#contact">Commander</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-content">
+    <p class="hero-arabic">نور الذكر</p>
+    <h1 class="hero-title">Noor <em>Al Dhikr</em></h1>
+    <p class="hero-subtitle">Tasbih faits à la main, avec amour et intention</p>
+    <div class="hero-beads">
+      <div class="bead"></div><div class="bead"></div><div class="bead"></div>
+      <div class="bead"></div><div class="bead"></div><div class="bead"></div>
+      <div class="bead"></div><div class="bead"></div><div class="bead"></div>
+    </div>
+    <a href="#catalogue" class="hero-cta">Découvrir la collection</a>
+  </div>
+</section>
+
+<section id="catalogue">
+  <div class="section-header reveal">
+    <span class="section-tag">Collection</span>
+    <h2 class="section-title">Chaque tasbih, <em>une lumière</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="catalogue-grid">
+
+    <div class="card reveal">
+      <div class="card-img card-img-rose">
+        <!-- Remplace ce bloc par une balise <img src="ta-photo.jpg"> pour ajouter ta vraie photo -->
+        <div class="card-beads">
+          <div class="card-bead-row">
+            <div class="cb cb-sm cb-crystal"></div>
+            <div class="cb cb-md cb-rose"></div>
+            <div class="cb cb-lg cb-white"></div>
+            <div class="cb cb-md cb-rose"></div>
+            <div class="cb cb-sm cb-crystal"></div>
+          </div>
+          <div class="card-bead-row">
+            <div class="cb cb-md cb-white"></div>
+            <div class="cb cb-xl cb-rose"></div>
+            <div class="cb cb-md cb-white"></div>
+          </div>
+          <div class="flower">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(220,140,160,0.7)" transform="rotate(0 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(220,140,160,0.7)" transform="rotate(72 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(220,140,160,0.7)" transform="rotate(144 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(220,140,160,0.7)" transform="rotate(216 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(220,140,160,0.7)" transform="rotate(288 14 14)"/>
+              <circle cx="14" cy="14" r="4" fill="rgba(255,255,255,0.9)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-name">Rose Sakura</div>
+        <div class="card-desc">Perles nacrées rose poudré · Pendentif fleur en cristal · Fil élastique</div>
+        <div class="card-footer">
+          <span class="card-price">Sur commande</span>
+          <a class="card-btn" href="https://tiktok.com/@noorless">Commander →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-img card-img-lav">
+        <!-- Remplace ce bloc par une balise <img src="ta-photo.jpg"> pour ajouter ta vraie photo -->
+        <div class="card-beads">
+          <div class="card-bead-row">
+            <div class="cb cb-sm cb-crystal"></div>
+            <div class="cb cb-md cb-lav"></div>
+            <div class="cb cb-lg cb-white"></div>
+            <div class="cb cb-md cb-lav"></div>
+            <div class="cb cb-sm cb-crystal"></div>
+          </div>
+          <div class="card-bead-row">
+            <div class="cb cb-md cb-white"></div>
+            <div class="cb cb-xl cb-lav"></div>
+            <div class="cb cb-md cb-white"></div>
+          </div>
+          <div class="flower">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(160,144,208,0.75)" transform="rotate(0 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(160,144,208,0.75)" transform="rotate(72 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(160,144,208,0.75)" transform="rotate(144 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(160,144,208,0.75)" transform="rotate(216 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(160,144,208,0.75)" transform="rotate(288 14 14)"/>
+              <circle cx="14" cy="14" r="4" fill="rgba(255,255,255,0.9)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-name">Lavande Étoile</div>
+        <div class="card-desc">Perles cristal lavande · Pendentif papillon · Touche dorée</div>
+        <div class="card-footer">
+          <span class="card-price">Sur commande</span>
+          <a class="card-btn" href="https://tiktok.com/@noorless">Commander →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-img card-img-blue">
+        <!-- Remplace ce bloc par une balise <img src="ta-photo.jpg"> pour ajouter ta vraie photo -->
+        <div class="card-beads">
+          <div class="card-bead-row">
+            <div class="cb cb-sm cb-crystal"></div>
+            <div class="cb cb-md cb-blue"></div>
+            <div class="cb cb-lg cb-white"></div>
+            <div class="cb cb-md cb-blue"></div>
+            <div class="cb cb-sm cb-crystal"></div>
+          </div>
+          <div class="card-bead-row">
+            <div class="cb cb-md cb-white"></div>
+            <div class="cb cb-xl cb-blue"></div>
+            <div class="cb cb-md cb-white"></div>
+          </div>
+          <div class="flower">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(106,168,208,0.75)" transform="rotate(0 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(106,168,208,0.75)" transform="rotate(72 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(106,168,208,0.75)" transform="rotate(144 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(106,168,208,0.75)" transform="rotate(216 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(106,168,208,0.75)" transform="rotate(288 14 14)"/>
+              <circle cx="14" cy="14" r="4" fill="rgba(255,255,255,0.9)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-name">Ciel de Sama</div>
+        <div class="card-desc">Perles opalescentes bleu ciel · Cristal translucide · Fleur en verre</div>
+        <div class="card-footer">
+          <span class="card-price">Sur commande</span>
+          <a class="card-btn" href="https://tiktok.com/@noorless">Commander →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-img card-img-mint">
+        <!-- Remplace ce bloc par une balise <img src="ta-photo.jpg"> pour ajouter ta vraie photo -->
+        <div class="card-beads">
+          <div class="card-bead-row">
+            <div class="cb cb-sm cb-crystal"></div>
+            <div class="cb cb-md cb-mint"></div>
+            <div class="cb cb-lg cb-white"></div>
+            <div class="cb cb-md cb-mint"></div>
+            <div class="cb cb-sm cb-crystal"></div>
+          </div>
+          <div class="card-bead-row">
+            <div class="cb cb-md cb-white"></div>
+            <div class="cb cb-xl cb-mint"></div>
+            <div class="cb cb-md cb-white"></div>
+          </div>
+          <div class="flower">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(112,192,160,0.75)" transform="rotate(0 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(112,192,160,0.75)" transform="rotate(72 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(112,192,160,0.75)" transform="rotate(144 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(112,192,160,0.75)" transform="rotate(216 14 14)"/>
+              <ellipse cx="14" cy="7" rx="5" ry="7" fill="rgba(112,192,160,0.75)" transform="rotate(288 14 14)"/>
+              <circle cx="14" cy="14" r="4" fill="rgba(255,255,255,0.9)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-name">Jardin d'Eden</div>
+        <div class="card-desc">Perles vert menthe nacrées · Pendentif floral · Élégance douce</div>
+        <div class="card-footer">
+          <span class="card-price">Sur commande</span>
+          <a class="card-btn" href="https://tiktok.com/@noorless">Commander →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">L'atelier</span>
+      <h2 class="section-title">Fait avec <em>intention</em></h2>
+      <div class="divider"></div>
+    </div>
+    <p class="about-quote reveal">"Chaque perle enfilée est une prière, chaque tasbih une lumière entre tes mains."</p>
+    <p class="about-text reveal">
+      Noor Al Dhikr est un atelier artisanal créé avec amour, où chaque tasbih est confectionné à la main, une perle à la fois. Inspirés des couleurs pastel et des cristaux délicats, nos tasbih sont pensés pour accompagner ton dhikr avec douceur et beauté. Chaque pièce est unique, réalisée sur commande.
+    </p>
+    <div class="about-tags reveal">
+      <span class="tag">Fait main</span>
+      <span class="tag">Pièce unique</span>
+      <span class="tag">Cristal & nacre</span>
+      <span class="tag">Sur commande</span>
+      <span class="tag">Emballage cadeau</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Commander</span>
+      <h2 class="section-title">Passer <em>commande</em></h2>
+      <div class="divider"></div>
+    </div>
+    <p class="contact-text reveal">
+      Tu souhaites un tasbih personnalisé ou tu as un coup de cœur pour l'une de nos créations ? Glisse-nous un message en DM sur TikTok — nous répondons dans les 24h. ✨
+    </p>
+    <a class="tiktok-btn reveal" href="https://tiktok.com/@noorless" target="_blank">
+      <svg class="tiktok-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/>
+      </svg>
+      @noorless sur TikTok
+    </a>
+    <p class="contact-note reveal">Personnalisation disponible · Couleurs au choix · Délai 5–7 jours</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Noor Al Dhikr · نور الذكر</div>
+  <p class="footer-text">Tasbih artisanaux faits à la main avec amour</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('revealed'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
